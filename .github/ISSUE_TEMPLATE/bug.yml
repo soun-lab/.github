@@ -1,0 +1,62 @@
+name: Bug
+description: Algo não funciona como deveria.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Card do Kanban
+      description: "Código do card, se já existir (ex.: FT-123). Deixe vazio se ainda não tem card."
+      placeholder: FT-
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu
+      description: O que você viu e o que esperava ver.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir...
+        2. Tocar em...
+        3. Ver o erro
+    validations:
+      required: true
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde
+      multiple: true
+      options:
+        - Android
+        - iPhone
+        - Navegador
+        - API
+        - Outro
+    validations:
+      required: true
+  - type: dropdown
+    id: ambiente
+    attributes:
+      label: Ambiente
+      options:
+        - DEV
+        - HOM
+        - PROD
+        - Local
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão e aparelho
+      placeholder: "ex.: 1.2.0 (build 14), Galaxy A12, Android 13"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs ou prints
+      description: Cole o erro ou arraste imagens. Nunca cole tokens, senhas ou chaves.
