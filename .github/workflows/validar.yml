@@ -1,0 +1,43 @@
+name: validar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    name: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scripts (shellcheck)
+        run: shellcheck scripts/*.sh
+
+      - name: YAML dos issue forms e das workflows
+        run: |
+          python3 - <<'EOF'
+          import glob, sys, yaml
+          arquivos = glob.glob(".github/ISSUE_TEMPLATE/*.yml") + glob.glob(".github/workflows/*.yml")
+          erros = 0
+          for f in arquivos:
+              try:
+                  yaml.safe_load(open(f, encoding="utf-8"))
+                  print(f"ok   {f}")
+              except yaml.YAMLError as e:
+                  erros += 1
+                  print(f"ERRO {f}: {e}")
+          sys.exit(1 if erros else 0)
+          EOF
+
+      - name: Workflows (actionlint)
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7 -color

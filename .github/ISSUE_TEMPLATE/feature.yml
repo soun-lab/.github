@@ -1,0 +1,30 @@
+name: Feature
+description: Trabalho planejado que já tem card no Kanban.
+title: "FT- "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O refinamento (regras e critérios de aceite) fica no card do Kanban SoUn Features, no Notion.
+        Esta issue só liga o repositório ao card.
+  - type: input
+    id: card
+    attributes:
+      label: Card do Kanban
+      description: Código do card.
+      placeholder: FT-123
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link do card
+      description: Link da página do card no Notion.
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Resumo
+      description: Uma ou duas linhas sobre o que muda para quem usa.
+    validations:
+      required: true

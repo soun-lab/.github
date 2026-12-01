@@ -1,6 +1,17 @@
 # soun-lab/.github
 
-Repositório especial da org `soun-lab`. O que fica aqui vale para todos os repositórios da org que não tenham o seu próprio (PR template, issue forms, CONTRIBUTING e o perfil da org, que chegam no FT-133).
+Repositório especial da org `soun-lab`. Os arquivos abaixo valem para todos os repositórios da org, públicos ou privados, que não tenham o seu próprio arquivo do mesmo tipo:
+
+| Arquivo | O que é |
+| --- | --- |
+| `.github/pull_request_template.md` | Template de PR: o que muda, card do Kanban, como testar e checklist |
+| `.github/ISSUE_TEMPLATE/` | Formulários de bug e de feature (com o código `FT-<n>`); issue em branco desligada |
+| `.github/CONTRIBUTING.md` | Fluxos de branch (app, API e outros), commits, PRs, segredos e como criar um repositório |
+| `profile/README.md` | Texto da página pública da org |
+
+Este repositório precisa ser **público** para o GitHub usar esses padrões. Por isso nada aqui pode citar chave, projeto ou link interno.
+
+O CI (`validar`) roda shellcheck nos scripts, confere o YAML dos formulários e roda o actionlint nas workflows. Ele é check obrigatório no `main`.
 
 ## Scripts
 
